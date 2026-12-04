@@ -1,0 +1,61 @@
+name: Build Streamer v2 APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    # Builds the Android app in android/ (its own Gradle build, from the Stream Goat
+    # architecture): the CloudStream library is compiled from pinned upstream source
+    # so .cs3 extensions keep exact binary compatibility.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Fetch pinned upstream sources
+        run: ./scripts/fetch-upstream.sh
+
+      - name: Build APKs
+        working-directory: android
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          ./gradlew assembleRelease
+          mkdir -p ../build/apk
+          for f in app/build/outputs/apk/release/app-*-release.apk; do
+            abi=$(basename "$f" | sed -E 's/app-(.+)-release\.apk/\1/')
+            cp "$f" "../build/apk/streamer-android-$abi.apk"
+          done
+          # The version of these APKs, for the app's in-app update check (a higher version is a newer build).
+          aapt2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          badging=$("$aapt2" dump badging ../build/apk/streamer-android-universal.apk | head -1)
+          printf 'versionCode=%s\nversionName=%s\nbuild=%s\n' \
+            "$(echo "$badging" | sed -E "s/.*versionCode='([0-9]+)'.*/\1/")" \
+            "$(echo "$badging" | sed -E "s/.*versionName='([^']+)'.*/\1/")" "${GITHUB_SHA:0:12}" > ../build/apk/streamer-android.properties
+          cat ../build/apk/streamer-android.properties
+          ls -la ../build/apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: streamer-android
+          path: build/apk/*.apk
+
+      - name: Publish Release APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Streamer v2.0.${{ github.run_number }}
+          files: |
+            build/apk/streamer-android-universal.apk
+            build/apk/streamer-android.properties

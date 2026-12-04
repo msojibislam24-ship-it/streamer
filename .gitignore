@@ -1,0 +1,17 @@
+# Pinned upstream sources, fetched by scripts/fetch-upstream.sh (CI does this on every build).
+upstream/
+
+# Gradle / Android build output
+.gradle/
+build/
+local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/cs-library/build/
+android/local.properties
+
+# IDE
+.idea/
+*.iml
+.DS_Store
