@@ -21,7 +21,8 @@ echo "sdk.dir=$ANDROID_HOME" > local.properties
 
 APKs land in `android/app/build/outputs/apk/release/` (one per CPU type + a universal one).
 On GitHub, every push to `main` builds automatically (`.github/workflows/android.yml`) and
-publishes the universal APK to a release tagged `build-<run number>`.
+publishes the universal APK to a release tagged `v11.0.<run number>` — the same version the
+APK reports, so the app's in-app update check can compare releases.
 
 ## Adding extension repositories
 

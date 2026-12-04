@@ -1,8 +1,8 @@
 # CloudStream for Android (phones and Android TV)
 
-A new Android app with the Linux app's look and simplicity: not a fork of the official app. One APK serves
+A new Android app, not a fork of the official one. One APK serves
 phones/tablets (touch: bottom bar, swipeable banner, gestures in the player) and Android TV (remote: icon
-rail, focus ring, banner that follows the focused title). Plan and status: [../docs/ANDROID-PLAN.md](../docs/ANDROID-PLAN.md).
+rail, focus ring, banner that follows the focused title).
 
 ## Build
 
@@ -14,7 +14,8 @@ echo "sdk.dir=$ANDROID_HOME" > local.properties
 ./gradlew assembleRelease         # app/build/outputs/apk/release/app-<abi>-release.apk
 ```
 
-Needs JDK 17+ and the Android SDK (platform 36). `-PappVersion=7.0.0` sets the version (CI passes the release tag).
+Needs JDK 17+ and the Android SDK (platform 36). `-PappVersion=11.99.0` sets the version; CI stamps
+`11.0.<run number>` into release builds and tags the release to match, so the in-app updater compares them.
 
 ## Release signing
 
@@ -42,10 +43,10 @@ be updated by builds from other machines).
 
 ## CI and releases
 
-The `android` job in `.github/workflows/build.yml` builds the APKs on every push and pull request (artifact
-`cloudstream-android`) and, for a tag such as `V7.0.0`, attaches them to the same release as the `.deb`, `.flatpak`
-and `.tar`, named `cloudstream-android-<abi>.apk` so `releases/latest/download/…` links keep working. Install
-instructions for every file are added to the release notes from `.github/release-install.md`.
+`.github/workflows/android.yml` builds the APKs on every push to `main` and publishes the universal APK
+(`streamer-android-universal.apk`) plus a small `streamer-android.properties` (version and commit) to a
+release tagged `v11.0.<run number>`. The app's in-app update check reads that release, compares the tag
+to its own version and offers the download.
 
 APKs: `arm64-v8a` (most phones, newer TVs), `armeabi-v7a` (many Android TV boxes and Fire TV sticks),
 `x86_64`/`x86` (emulators, a few Chromebooks) and `universal` (all of them, larger).
