@@ -1,4 +1,4 @@
-name: Build Streamer v2 APK
+name: Build Streamer APK
 
 on:
   push:
