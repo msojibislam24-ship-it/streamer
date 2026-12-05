@@ -583,7 +583,7 @@ object LiveTv {
     /**
      * A full-window page holding the service's embed player, for a page served from [origin] (its address must be
      * a real web address: Twitch checks the page's host against `parent`, YouTube wants a referrer). YouTube errors
-     * (embedding turned off, not live) are passed to `StreamGoat.error(code)` when the page provides it.
+     * (embedding turned off, not live) are passed to `StreamGoat.error(code)` when the page provides it (the page's own hook name; kept for compatibility).
      */
     fun embedHtml(e: WebEmbed, origin: String): String? {
         val host = runCatching { java.net.URI(origin).host }.getOrNull() ?: return null
@@ -597,7 +597,7 @@ object LiveTv {
         }
         val youtube = e.kind.startsWith("youtube")
         return """<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="strict-origin-when-cross-origin"><title>Stream Goat</title>
+<meta name="referrer" content="strict-origin-when-cross-origin"><title>Streamer</title>
 <style>html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style></head>
 <body><iframe id="p" src="$src" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
 """ + (if (youtube) """<script>function onYouTubeIframeAPIReady(){new YT.Player('p',{events:{onReady:function(ev){ev.target.playVideo()},onError:function(ev){if(window.StreamGoat)StreamGoat.error(String(ev.data))}}})}</script>

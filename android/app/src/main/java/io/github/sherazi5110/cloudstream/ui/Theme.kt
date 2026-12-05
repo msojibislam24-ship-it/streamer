@@ -26,6 +26,7 @@ enum class ThemeMode(val label: String) {
 
 /** Ready-made looks: a mode plus an accent, applied together (the Linux app's presets, minus the light ones). */
 enum class ThemePreset(val label: String, val mode: ThemeMode, val accent: String) {
+    BEAM_NIGHT("Beam Night", ThemeMode.DARK, "#4c7dff"),
     CRIMSON_NIGHT("Crimson Night", ThemeMode.DARK, "#e8194f"),
     AURORA_GLASS("Aurora Glass", ThemeMode.GLASS, "#8b5cf6"),
     OCEAN_GLASS("Ocean Glass", ThemeMode.GLASS, "#22b8f0"),
@@ -36,6 +37,7 @@ enum class ThemePreset(val label: String, val mode: ThemeMode, val accent: Strin
 }
 
 enum class Accent(val label: String, val hex: String) {
+    BEAM("Beam", "#4c7dff"),
     CRIMSON("Crimson", "#e8194f"),
     SUNSET("Sunset", "#f97316"),
     AMBER("Amber", "#f5b014"),
@@ -55,9 +57,9 @@ object ThemeState {
     private val prefs get() = io.github.sherazi5110.cloudstream.Settings.profilePrefs
     var mode by mutableStateOf(ThemeMode.DARK)
         private set
-    var accentHex by mutableStateOf(Accent.OCEAN.hex)
+    var accentHex by mutableStateOf(Accent.BEAM.hex)
         private set
-    /** The goat logo's circle: the artwork's own rainbow, or the accent colour (circle and inner ears). */
+    /** The mark's style: the theme's accent colour, or the rainbow. */
     var logoRainbow by mutableStateOf(true)
         private set
 
@@ -65,7 +67,7 @@ object ThemeState {
     fun load() {
         mode = runCatching { ThemeMode.valueOf(prefs.getString("theme_mode", null) ?: "DARK") }.getOrDefault(ThemeMode.DARK)
         // The Linux app's LIGHT mode isn't available here yet: fall back to dark.
-        accentHex = prefs.getString("theme_accent", null)?.takeIf { it.matches(Regex("#[0-9a-fA-F]{6}")) } ?: Accent.OCEAN.hex
+        accentHex = prefs.getString("theme_accent", null)?.takeIf { it.matches(Regex("#[0-9a-fA-F]{6}")) } ?: Accent.BEAM.hex
         logoRainbow = prefs.getString("theme_logo", null) != "accent"
     }
 
@@ -81,25 +83,25 @@ object ThemeState {
 object Palette {
     private val mode get() = ThemeState.mode
     val background: Color get() = when (mode) {
-        ThemeMode.DARK -> Color(0xFF0C0C10)
+        ThemeMode.DARK -> Color(0xFF0C0D12)
         ThemeMode.AMOLED -> Color(0xFF000000)
         ThemeMode.MIDNIGHT -> Color(0xFF0A0F1C)
         ThemeMode.GLASS -> Color(0xFF0B0820)
     }
     val rail: Color get() = when (mode) {
-        ThemeMode.DARK -> Color(0xFF09090C)
+        ThemeMode.DARK -> Color(0xFF0A0B10)
         ThemeMode.AMOLED -> Color(0xFF000000)
         ThemeMode.MIDNIGHT -> Color(0xFF0D1324)
         ThemeMode.GLASS -> Color.White.copy(alpha = 0.07f)
     }
     val surface: Color get() = when (mode) {
-        ThemeMode.DARK -> Color(0xFF17171C)
+        ThemeMode.DARK -> Color(0xFF15171F)
         ThemeMode.AMOLED -> Color(0xFF0B0B0D)
         ThemeMode.MIDNIGHT -> Color(0xFF121A2E)
         ThemeMode.GLASS -> Color.White.copy(alpha = 0.08f)
     }
     val surfaceHigh: Color get() = when (mode) {
-        ThemeMode.DARK -> Color(0xFF25252C)
+        ThemeMode.DARK -> Color(0xFF232633)
         ThemeMode.AMOLED -> Color(0xFF17171B)
         ThemeMode.MIDNIGHT -> Color(0xFF1C2742)
         ThemeMode.GLASS -> Color.White.copy(alpha = 0.13f)
@@ -110,13 +112,13 @@ object Palette {
      * 8%" made more opaque, which turned panels white with white text on them).
      */
     val panel: Color get() = if (mode == ThemeMode.GLASS) Glass.solid else when (mode) {
-        ThemeMode.DARK -> Color(0xFF17171C)
+        ThemeMode.DARK -> Color(0xFF15171F)
         ThemeMode.AMOLED -> Color(0xFF0B0B0D)
         else -> Color(0xFF121A2E)
     }
     /** Solid content cards that need readable text whatever is behind (episode titles…): dark ink in glass. */
     val card: Color get() = if (mode == ThemeMode.GLASS) Color(0xFF1A1532).copy(alpha = 0.92f) else surface.copy(alpha = 0.92f)
-    val outline: Color get() = if (mode == ThemeMode.GLASS) Color.White.copy(alpha = 0.18f) else Color(0xFF34343C)
+    val outline: Color get() = if (mode == ThemeMode.GLASS) Color.White.copy(alpha = 0.18f) else if (mode == ThemeMode.DARK) Color(0xFF353A48) else Color(0xFF34343C)
     val accent: Color get() = colorOf(ThemeState.accentHex)
     val text = Color(0xFFFFFFFF)
     val muted: Color get() = if (mode == ThemeMode.MIDNIGHT) Color(0xFF9AA6C2) else Color(0xFFA1A1AA)

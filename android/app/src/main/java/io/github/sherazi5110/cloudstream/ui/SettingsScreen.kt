@@ -217,7 +217,7 @@ private fun ProfilesSection() {
 @Composable
 private fun AppearanceSection() {
     var intro by remember { mutableStateOf(Settings.startupAnimation) }
-    SwitchRow("Startup animation", "The short Stream Goat intro when the app opens (tap to skip).", intro) { intro = it; Settings.startupAnimation = it }
+    SwitchRow("Startup animation", "The short Streamer intro when the app opens (tap to skip).", intro) { intro = it; Settings.startupAnimation = it }
     Heading("Presets")
     ChoiceChips(ThemePreset.entries, { it.label }, { ThemeState.preset == it }) { ThemeState.apply(it) }
     Heading("Theme")
@@ -231,7 +231,7 @@ private fun AppearanceSection() {
         }
     }
     Heading("Logo")
-    // The goat: a rainbow, or the accent colour.
+    // The mark: the rainbow, or the theme's accent colour.
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         listOf(true to "Rainbow", false to "Theme colour").forEach { (rainbow, name) ->
             val on = ThemeState.logoRainbow == rainbow
@@ -240,13 +240,13 @@ private fun AppearanceSection() {
                 .then(if (on) Modifier.border(2.dp, Palette.accent, RoundedCornerShape(14.dp)) else Modifier)
                 .padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(Modifier.size(64.dp).background(Color.Black, RoundedCornerShape(15.dp)), contentAlignment = Alignment.Center) {
-                    GoatMark(Modifier.size(46.dp), rainbow = rainbow)
+                    StreamMark(Modifier.size(46.dp), rainbow = rainbow)
                 }
                 Text(name, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 6.dp))
             }
         }
     }
-    Hint("Each profile has its own look. The start animation and the offline goat follow the logo.")
+    Hint("Each profile has its own look. The start animation and the offline mark follow the logo.")
     Heading("Layout")
     var layout by remember { mutableStateOf(Settings.layout) }
     val auto = if (App.detectTv()) "TV" else "Phone"
@@ -592,9 +592,9 @@ private fun AboutSection() {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 12.dp)) {
         Logo(48.dp)
         Column(Modifier.padding(start = 12.dp)) {
-            Text("Stream Goat", style = MaterialTheme.typography.headlineSmall)
+            Text("Streamer", style = MaterialTheme.typography.headlineSmall)
             Text("Version ${versionName ?: "?"}", style = MaterialTheme.typography.bodySmall)
-            Text("Created by Syed Ali Hamza", style = MaterialTheme.typography.bodyMedium, color = Palette.accent)
+            Text("Based on Stream Goat by Syed Ali Hamza", style = MaterialTheme.typography.bodyMedium, color = Palette.accent)
         }
     }
     PillButton("Source code on GitHub", null, primary = false, compact = true) {

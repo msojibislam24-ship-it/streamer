@@ -81,7 +81,7 @@ object GlitchReport {
     }
 
     /**
-     * Saves [shot] where the phone's photo picker finds it (Pictures/Stream Goat), so it can be added to the GitHub
+     * Saves [shot] where the phone's photo picker finds it (Pictures/Streamer), so it can be added to the GitHub
      * issue. Returns where it went, for the report text.
      */
     fun save(shot: Bitmap): String? = runCatching {
@@ -90,14 +90,14 @@ object GlitchReport {
             val values = ContentValues().apply {
                 put(MediaStore.Images.Media.DISPLAY_NAME, name)
                 put(MediaStore.Images.Media.MIME_TYPE, "image/png")
-                put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Stream Goat")
+                put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Streamer")
             }
             val resolver = App.context.contentResolver
             val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: return null
             resolver.openOutputStream(uri)?.use { shot.compress(Bitmap.CompressFormat.PNG, 100, it) } ?: return null
-            "Pictures/Stream Goat/$name"
+            "Pictures/Streamer/$name"
         } else {
-            val dir = File(App.context.getExternalFilesDir(Environment.DIRECTORY_PICTURES), "Stream Goat").apply { mkdirs() }
+            val dir = File(App.context.getExternalFilesDir(Environment.DIRECTORY_PICTURES), "Streamer").apply { mkdirs() }
             val file = File(dir, name)
             file.outputStream().use { shot.compress(Bitmap.CompressFormat.PNG, 100, it) }
             file.absolutePath
@@ -154,7 +154,7 @@ object GlitchReport {
             appendLine(what.ifBlank { "(describe what you saw and what you expected)" })
             appendLine()
             if (screenshotSaved) {
-                appendLine("**Screenshot**: add it here: drag it in, or tap below and choose it from Pictures → Stream Goat.")
+                appendLine("**Screenshot**: add it here: drag it in, or tap below and choose it from Pictures → Streamer.")
                 appendLine()
             }
             appendLine("**Details from the app**")

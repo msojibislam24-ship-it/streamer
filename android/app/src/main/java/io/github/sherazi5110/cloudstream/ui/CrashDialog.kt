@@ -23,7 +23,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import io.github.sherazi5110.cloudstream.App
 import io.github.sherazi5110.cloudstream.CrashReport
 
-/** After Stream Goat closed because of an error: what happened, to copy, share or photograph for a report. */
+/** After Streamer closed because of an error: what happened, to copy, share or photograph for a report. */
 @Composable
 fun CrashDialog() {
     var report by remember { mutableStateOf(CrashReport.pending) }
@@ -31,7 +31,7 @@ fun CrashDialog() {
     val context = LocalContext.current
     fun close() { CrashReport.dismiss(); report = null }
     SimpleDialog(
-        "Stream Goat closed unexpectedly", ::close, confirm = "Share", onConfirm = {
+        "Streamer closed unexpectedly", ::close, confirm = "Share", onConfirm = {
             val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
             runCatching { context.startActivity(Intent.createChooser(send, "Send the error report")) }
                 .onFailure { App.toast("No app to share with here: use Copy, or take a photo of this screen") }
@@ -41,7 +41,7 @@ fun CrashDialog() {
             PillButton("Copy", null, primary = false, compact = true) {
                 runCatching {
                     (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
-                        .setPrimaryClip(ClipData.newPlainText("Stream Goat error report", text))
+                        .setPrimaryClip(ClipData.newPlainText("Streamer error report", text))
                     App.toast("Copied")
                 }
             }

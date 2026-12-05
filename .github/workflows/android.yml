@@ -31,7 +31,7 @@ jobs:
         working-directory: android
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
-          ./gradlew assembleRelease -PappVersion=11.0.${{ github.run_number }}
+          ./gradlew assembleRelease -PappVersion=12.0.${{ github.run_number }}
           mkdir -p ../build/apk
           for f in app/build/outputs/apk/release/app-*-release.apk; do
             abi=$(basename "$f" | sed -E 's/app-(.+)-release\.apk/\1/')
@@ -54,8 +54,8 @@ jobs:
       - name: Publish Release APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v11.0.${{ github.run_number }}
-          name: Streamer v11.0.${{ github.run_number }}
+          tag_name: v12.0.${{ github.run_number }}
+          name: Streamer v12.0.${{ github.run_number }}
           files: |
             build/apk/streamer-android-universal.apk
             build/apk/streamer-android.properties

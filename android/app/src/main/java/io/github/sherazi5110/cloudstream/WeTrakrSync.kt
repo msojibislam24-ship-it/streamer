@@ -124,7 +124,7 @@ object WeTrakrSync {
             }
             if (rowsSeen > 0 && films == 0 && eps.isEmpty() && m.isEmpty() && e.isEmpty()) {
                 // Rows came but none could be read: say what they look like instead of importing nothing.
-                lastError = "WeTrakr sent $rowsSeen entries in a form Stream Goat doesn't read yet: $sample"
+                lastError = "WeTrakr sent $rowsSeen entries in a form Streamer doesn't read yet: $sample"
                 android.util.Log.w("wetrakr", lastError!!)
                 return@withLock null
             }

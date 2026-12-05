@@ -14,7 +14,7 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * When Stream Goat closes because of an error, the next start shows what happened (and what was playing), with
+ * When Streamer closes because of an error, the next start shows what happened (and what was playing), with
  * Copy and Share, so it can be reported. An extension's own background thread failing doesn't close the app: that
  * extension's work stops and a message says so.
  */
@@ -36,7 +36,7 @@ object CrashReport {
                 runCatching { App.toast("$extension had an error and stopped: ${error.message ?: error.javaClass.simpleName}") }
                 return@setDefaultUncaughtExceptionHandler
             }
-            runCatching { file.writeText(report("Stream Goat closed because of an error", thread, error)) }
+            runCatching { file.writeText(report("Streamer closed because of an error", thread, error)) }
             previous?.uncaughtException(thread, error)
         }
     }
@@ -110,7 +110,7 @@ object CrashReport {
                 else -> return null
             }
             buildString {
-                appendLine("Stream Goat closed because of $reason")
+                appendLine("Streamer closed because of $reason")
                 appendLine(header())
                 appendLine("Exit: ${last.description ?: "-"} (reason ${last.reason}, status ${last.status})")
                 appendLine("When: ${date(last.timestamp)}")
@@ -131,7 +131,7 @@ object CrashReport {
 
     internal fun header(): String {
         val version = runCatching { App.context.packageManager.getPackageInfo(App.context.packageName, 0).versionName }.getOrNull()
-        return "Stream Goat $version on ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}), ${Build.SUPPORTED_ABIS.firstOrNull()}"
+        return "Streamer $version on ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}), ${Build.SUPPORTED_ABIS.firstOrNull()}"
     }
 
     private fun date(ms: Long) = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date(ms))

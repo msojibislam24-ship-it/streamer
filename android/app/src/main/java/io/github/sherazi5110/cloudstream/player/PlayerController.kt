@@ -512,7 +512,7 @@ class PlayerController(
         val wanted = selectedSubtitle
         scope.launch {
             val file = runCatching { cleanedFile(source, headers, clean) }
-                .onFailure { android.util.Log.w("StreamGoat", "subtitle clean-up failed", it) }.getOrNull()
+                .onFailure { android.util.Log.w("Streamer", "subtitle clean-up failed", it) }.getOrNull()
             if (selectedSubtitle != wanted) return@launch // something else was picked meanwhile
             val uri = file?.let { Uri.fromFile(it) } ?: direct
             engine.addSubtitle(uri)
@@ -603,7 +603,7 @@ class PlayerController(
                     val why = io.github.sherazi5110.cloudstream.LiveTv.diagnose(first.url, first.headers)
                     if (why == null) {
                         // The stream answers like a stream, yet the player couldn't play it: likely the app's fault, not the link's.
-                        error = "${response.name}'s stream is online, but the player couldn't play it. This looks like a problem in Stream Goat, not the channel."
+                        error = "${response.name}'s stream is online, but the player couldn't play it. This looks like a problem in Streamer, not the channel."
                         appIssue = buildString {
                             appendLine("Live TV channel that answers but doesn't play")
                             appendLine("Channel: ${response.name}")
@@ -987,6 +987,6 @@ private fun firstEngine(api: MainAPI): PlaybackEngine {
 internal object VlcThread {
     private val executor = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "vlc-player").apply { isDaemon = true } }
     fun run(block: () -> Unit) {
-        executor.execute { runCatching(block).onFailure { android.util.Log.w("StreamGoat", "libVLC call failed", it) } }
+        executor.execute { runCatching(block).onFailure { android.util.Log.w("Streamer", "libVLC call failed", it) } }
     }
 }
