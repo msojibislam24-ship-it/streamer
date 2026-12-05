@@ -106,7 +106,7 @@ private fun NoExtensions() {
         if (progress.running) Spinner()
         else androidx.compose.foundation.layout.Column(horizontalAlignment = Alignment.CenterHorizontally) {
             EmptyState(
-                "Welcome to Stream Goat",
+                "Welcome to Streamer",
                 "Add a repository and install an extension to fill Home. Extensions are the same ones the official app uses.",
                 button = "Add extensions",
             ) { Nav.select(Tab.EXTENSIONS) }

@@ -4,7 +4,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * The shared Google Drive backup keeps every Stream Goat app (phone, TV, Windows, Mac, Linux) in sync. Each device
+ * The shared Google Drive backup keeps every Streamer app (phone, TV, Windows, Mac, Linux) in sync. Each device
  * merges its data with the shared file instead of overwriting it, so what you did on the phone and what you did on
  * the TV both stay:
  *

@@ -71,7 +71,7 @@ class YouTubeActivity : Activity() {
             // YouTube's "Exit YouTube?" → Exit calls window.close(), which a main window ignores: it calls this instead.
             addJavascriptInterface(object {
                 @JavascriptInterface fun exit() { runOnUiThread { finish() } }
-            }, "StreamGoatYouTube")
+            }, "StreamerYouTube")
             CookieManager.getInstance().setAcceptCookie(true)
             CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
             val script = runCatching { assets.open("youtube/adblock.js").bufferedReader().readText() }.getOrDefault("")

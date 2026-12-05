@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Streamer's adaptive launcher foreground: the white mark, centred (safe zone). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+    <group
+        android:scaleX="0.94"
+        android:scaleY="0.94"
+        android:pivotX="20"
+        android:pivotY="20.6">
+        <path
+            android:pathData="M 25.00,13.40 C 24.40,10.80 16.60,10.70 15.40,16.00 C 14.50,19.00 17.00,20.60 20.00,20.60 C 23.00,20.60 25.50,22.20 24.60,25.20 C 23.40,30.50 15.60,30.40 15.00,27.80"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="3.90"
+            android:strokeLineCap="round"/>
+    </group>
+</vector>

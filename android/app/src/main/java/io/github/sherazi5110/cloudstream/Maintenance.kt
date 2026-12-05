@@ -130,10 +130,10 @@ object Updates {
     var progress by androidx.compose.runtime.mutableStateOf<Int?>(null)
         private set
 
-    /** Whether Android lets this app install updates ("Install unknown apps" for Stream Goat). */
+    /** Whether Android lets this app install updates ("Install unknown apps" for Streamer). */
     fun canInstall(): Boolean = android.os.Build.VERSION.SDK_INT < 26 || App.context.packageManager.canRequestPackageInstalls()
 
-    /** Opens Android's "Install unknown apps" switch for Stream Goat. */
+    /** Opens Android's "Install unknown apps" switch for Streamer. */
     fun askInstallPermission(context: android.content.Context) {
         runCatching {
             context.startActivity(android.content.Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
@@ -159,8 +159,8 @@ object Updates {
             }
             val file = withContext(Dispatchers.IO) {
                 val dir = java.io.File(App.context.cacheDir, "updates").apply { mkdirs(); listFiles()?.forEach { it.delete() } }
-                val out = java.io.File(dir, "streamgoat-update.apk")
-                val req = okhttp3.Request.Builder().url(url).header("User-Agent", "StreamGoat").build()
+                val out = java.io.File(dir, "streamer-update.apk")
+                val req = okhttp3.Request.Builder().url(url).header("User-Agent", "Streamer").build()
                 app.baseClient.newCall(req).execute().use { resp ->
                     if (!resp.isSuccessful) error("Download failed (HTTP ${resp.code})")
                     val total = resp.body.contentLength().takeIf { it > 0 } ?: r.size
@@ -183,7 +183,7 @@ object Updates {
     private suspend fun patched(r: Release): java.io.File {
         val dir = java.io.File(App.context.cacheDir, "updates").apply { mkdirs(); listFiles()?.forEach { it.delete() } }
         val patch = java.io.File(dir, "update.patch")
-        val req = okhttp3.Request.Builder().url(r.patch!!).header("User-Agent", "StreamGoat").build()
+        val req = okhttp3.Request.Builder().url(r.patch!!).header("User-Agent", "Streamer").build()
         app.baseClient.newCall(req).execute().use { resp ->
             if (!resp.isSuccessful) error("patch download failed (HTTP ${resp.code})")
             val total = resp.body.contentLength().takeIf { it > 0 } ?: r.patchSize
@@ -197,7 +197,7 @@ object Updates {
                 }
             }
         }
-        val out = java.io.File(dir, "streamgoat-update.apk")
+        val out = java.io.File(dir, "streamer-update.apk")
         Bspatch.apply(java.io.File(App.context.applicationInfo.sourceDir), patch, out)
         patch.delete()
         val md = java.security.MessageDigest.getInstance("SHA-256")
@@ -216,7 +216,7 @@ object Updates {
         if (android.os.Build.VERSION.SDK_INT >= 31) params.setRequireUserAction(android.content.pm.PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
         val id = installer.createSession(params)
         installer.openSession(id).use { session ->
-            session.openWrite("streamgoat.apk", 0, apk.length()).use { out -> apk.inputStream().use { it.copyTo(out, 256 * 1024) }; session.fsync(out) }
+            session.openWrite("streamer.apk", 0, apk.length()).use { out -> apk.inputStream().use { it.copyTo(out, 256 * 1024) }; session.fsync(out) }
             val intent = android.content.Intent(ctx, UpdateReceiver::class.java).setAction(UpdateReceiver.ACTION)
             val flags = android.app.PendingIntent.FLAG_UPDATE_CURRENT or (if (android.os.Build.VERSION.SDK_INT >= 31) android.app.PendingIntent.FLAG_MUTABLE else 0)
             session.commit(android.app.PendingIntent.getBroadcast(ctx, id, intent, flags).intentSender)

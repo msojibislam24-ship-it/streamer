@@ -23,7 +23,7 @@ import org.json.JSONObject
  */
 object WeTrakr {
     private val api get() = System.getProperty("cs.wetrakr.api") ?: "https://api.wetrakr.com"
-    /** The Stream Goat app's key on wetrakr.com (GitHub secret WETRAKR_CLIENT_ID; empty in builds without it). */
+    /** The Streamer app's key on wetrakr.com (GitHub secret WETRAKR_CLIENT_ID; empty in builds without it). */
     val clientId: String get() = System.getProperty("cs.wetrakr.client") ?: BuildConfig.WETRAKR_CLIENT_ID
     val available: Boolean get() = clientId.isNotBlank()
 
@@ -36,7 +36,7 @@ object WeTrakr {
 
     private val json = "application/json".toMediaType()
     /** WeTrakr's edge refuses HTTP libraries' default User-Agent (Cloudflare 1010): the app names itself. */
-    private val userAgent by lazy { "StreamGoat/" + runCatching { App.context.packageManager.getPackageInfo(App.context.packageName, 0).versionName }.getOrNull().orEmpty() + " (+https://github.com/sherazi5110/stream-goat)" }
+    private val userAgent by lazy { "Streamer/" + runCatching { App.context.packageManager.getPackageInfo(App.context.packageName, 0).versionName }.getOrNull().orEmpty() + " (+https://github.com/msojibislam24-ship-it/streamer)" }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val tokenLock = Mutex()
 
@@ -150,7 +150,7 @@ object WeTrakr {
     internal fun media(title: String, year: Int?, isMovie: Boolean, season: Int?, episode: Int?, tmdb: Int?, imdb: String?, progress: Double): JSONObject {
         val ids = JSONObject().apply { tmdb?.let { put("tmdb", it) }; imdb?.takeIf { it.startsWith("tt") }?.let { put("imdb", it) } }
         val item = JSONObject().put("title", title).apply { year?.let { put("year", it) }; if (ids.length() > 0) put("ids", ids) }
-        return JSONObject().put("progress", (progress * 10).toInt() / 10.0).put("app_version", "Stream Goat " + runCatching {
+        return JSONObject().put("progress", (progress * 10).toInt() / 10.0).put("app_version", "Streamer " + runCatching {
             App.context.packageManager.getPackageInfo(App.context.packageName, 0).versionName
         }.getOrDefault("")).apply {
             if (isMovie) put("movie", item)

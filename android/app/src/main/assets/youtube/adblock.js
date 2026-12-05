@@ -10,8 +10,8 @@
       '#container{top:0!important;left:0!important;width:100vw!important;height:100vh!important}';
     (document.head || document.documentElement).appendChild(st);
   } catch (e) {}
-  // "Exit YouTube?" → Exit: close Stream Goat's YouTube screen.
-  try { window.close = function () { if (window.StreamGoatYouTube) window.StreamGoatYouTube.exit(); }; } catch (e) {}
+  // "Exit YouTube?" → Exit: close Streamer's YouTube screen.
+  try { window.close = function () { if (window.StreamerYouTube) window.StreamerYouTube.exit(); }; } catch (e) {}
   var parse = JSON.parse;
   function clean(o) {
     if (!o || typeof o !== 'object') return o;

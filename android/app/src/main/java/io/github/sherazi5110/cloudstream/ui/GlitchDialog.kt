@@ -61,7 +61,7 @@ fun GlitchDialog() {
             PillButton("Copy", null, primary = false, compact = true) {
                 runCatching {
                     (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
-                        .setPrimaryClip(ClipData.newPlainText("Stream Goat glitch report", (what.takeIf { it.isNotBlank() }?.let { "$it\n\n" } ?: "") + report(null)))
+                        .setPrimaryClip(ClipData.newPlainText("Streamer glitch report", (what.takeIf { it.isNotBlank() }?.let { "$it\n\n" } ?: "") + report(null)))
                     App.toast("Copied")
                 }
             }
@@ -77,12 +77,12 @@ fun GlitchDialog() {
             val image = remember(shot) { shot.asImageBitmap() }
             Image(image, "Screenshot of the screen", Modifier.fillMaxWidth().heightIn(max = 200.dp)
                 .border(1.dp, Color.White.copy(alpha = 0.2f), RoundedCornerShape(8.dp)), contentScale = ContentScale.Fit)
-            if (!App.isTv) SwitchRow("Save this screenshot", "To Pictures → Stream Goat, so you can add it to the report", attach) { attach = it }
+            if (!App.isTv) SwitchRow("Save this screenshot", "To Pictures → Streamer, so you can add it to the report", attach) { attach = it }
         }
         Spacer(Modifier.height(4.dp))
         SwitchRow("Show what the app adds", d.screen, showDetails) { showDetails = it }
         if (showDetails) Column(Modifier.padding(top = 4.dp)) {
-            Text(log?.let { report(if (attach) "Pictures/Stream Goat/glitch-….png" else null) } ?: "Reading the app's log…",
+            Text(log?.let { report(if (attach) "Pictures/Streamer/glitch-….png" else null) } ?: "Reading the app's log…",
                 fontFamily = FontFamily.Monospace, fontSize = 11.sp, lineHeight = 14.sp, style = MaterialTheme.typography.bodySmall)
         }
     }

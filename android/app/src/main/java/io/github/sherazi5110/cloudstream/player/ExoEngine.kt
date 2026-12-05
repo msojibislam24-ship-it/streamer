@@ -351,6 +351,6 @@ private class WithFfmpegAudio(context: Context) : DefaultRenderersFactory(contex
         runCatching {
             if (io.github.anilbeesetti.nextlib.media3ext.ffdecoder.FfmpegLibrary.isAvailable())
                 out += io.github.anilbeesetti.nextlib.media3ext.ffdecoder.FfmpegAudioRenderer(eventHandler, eventListener, audioSink)
-        }.onFailure { android.util.Log.w("StreamGoat", "FFmpeg audio decoders unavailable", it) }
+        }.onFailure { android.util.Log.w("Streamer", "FFmpeg audio decoders unavailable", it) }
     }
 }

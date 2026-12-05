@@ -51,7 +51,7 @@ object Backup {
     /** Replaces the settings stores found in [json]. Returns how many stores were restored. */
     fun import(json: String): Int {
         val root = JSONObject(json)
-        require(root.optString("format") == FORMAT) { "This isn't a Stream Goat backup file" }
+        require(root.optString("format") == FORMAT) { "This isn't a Streamer backup file" }
         val stores = root.getJSONObject("stores")
         var n = 0
         for (name in stores.keys()) {
@@ -81,7 +81,7 @@ object Backup {
     /** The settings stores of a backup file (name → key → value). */
     fun stores(json: String): JSONObject {
         val root = JSONObject(json)
-        require(root.optString("format") == FORMAT) { "This isn't a Stream Goat backup file" }
+        require(root.optString("format") == FORMAT) { "This isn't a Streamer backup file" }
         return root.getJSONObject("stores")
     }
 

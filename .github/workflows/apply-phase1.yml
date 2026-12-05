@@ -1,0 +1,42 @@
+name: Apply phase 1 identity (one-time)
+
+# Applies the phase 1 patch and removes the bitmaps the vector icons replace,
+# then commits the result to this branch and removes itself. One-time moving
+# parts: after this run, the branch holds the change and nothing else.
+on:
+  push:
+    branches: [phase1-identity]
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply the phase 1 changes
+        run: |
+          git config user.name "streamer-bot"
+          git config user.email "actions@users.noreply.github.com"
+          base64 -d .streamer-phase1.patch.b64 | gunzip > .streamer-phase1.patch
+          git apply --whitespace=nowarn .streamer-phase1.patch
+          # The bitmaps the vector icons replace (a text patch can't carry them, so they go here).
+          git rm -q android/app/src/main/res/mipmap-mdpi/ic_launcher.png \
+            android/app/src/main/res/mipmap-hdpi/ic_launcher.png \
+            android/app/src/main/res/mipmap-xhdpi/ic_launcher.png \
+            android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png \
+            android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png \
+            android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png \
+            android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png \
+            android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png \
+            android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png \
+            android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png \
+            android/app/src/main/res/drawable-xhdpi/tv_banner.png \
+            android/app/src/main/res/drawable-nodpi/logo.png
+          # The patch and this workflow are the moving parts, not the change.
+          git rm -q .streamer-phase1.patch.b64 .github/workflows/apply-phase1.yml
+          git add -A
+          git commit -q -m "Streamer identity: own mark, intro, offline state, Beam theme, full rebrand (v12)"
+          git push origin HEAD:phase1-identity

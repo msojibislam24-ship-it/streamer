@@ -11,7 +11,7 @@ import org.videolan.libvlc.MediaPlayer
 import org.videolan.libvlc.interfaces.IMedia
 import org.videolan.libvlc.util.VLCVideoLayout
 
-/** The libVLC engine (what Stream Goat always used): plays almost anything, fetches through the local proxy. */
+/** The libVLC engine (what the app always used): plays almost anything, fetches through the local proxy. */
 class VlcEngine : PlaybackEngine {
     override val kind = EngineKind.VLC
     override var listener: PlaybackEngine.Listener? = null
